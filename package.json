@@ -1,0 +1,20 @@
+{
+  "name": "demand-request-form",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "bun run scripts/gen-embedded.ts",
+    "dev": "bun run gen && bun --watch src/index.ts",
+    "start": "bun run gen && bun src/index.ts",
+    "migrate": "bun run gen && bun src/index.ts --migrate-only",
+    "build": "bun run scripts/build.ts",
+    "build:all": "bun run scripts/build.ts --all",
+    "build:linux": "bun run scripts/build.ts --target=bun-linux-x64",
+    "build:linux-baseline": "bun run scripts/build.ts --target=bun-linux-x64-baseline"
+  },
+  "dependencies": {
+    "@elysiajs/jwt": "latest",
+    "elysia": "latest"
+  }
+}
